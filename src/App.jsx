@@ -18,7 +18,7 @@ const EXPERIENCE = [
   {
     title: "Frontend Engineer Intern",
     company: "Acculizein Tech Private Limited",
-    duration: "03/2025 to 04/2025",
+    duration: "03/2025 to 05/2025",
     details: "Building modern, responsive web applications with React, Tailwind CSS, and JavaScript, ensuring clean architecture, reusable components, and a great user experience.",
   },
   {
@@ -30,7 +30,7 @@ const EXPERIENCE = [
   {
     title: "SDE Intern-MERN Stack Developer",
     company: "Tecktok 4U",
-    duration: "02/2026 - Present",
+    duration: "02/2026 - 05/2026",
     details: "My role was to design the application and ensure a smooth and user-friendly interface. I was also responsible for application testing and handling the deployment process to ensure the system runs properly.",
   },
 ];
@@ -439,6 +439,12 @@ function App() {
                   "MongoDB",
                   "JavaScript",
                   "Playwright",
+                  "Git",
+                  "Github",
+                  "Postman",
+                  "GSAP",
+                  "SEO",
+                  "LLM Integration",
                 ].map((skill) => (
                   <span key={skill} className="rounded-full border border-white/20 px-4 py-2">
                     {skill}
