@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -32,12 +33,25 @@ body.light {
   box-shadow: 0 20px 60px rgba(12, 18, 38, 0.6);
   backdrop-filter: blur(16px);
   overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.glass:hover {
+  border-color: rgba(79, 124, 255, 0.38);
+  box-shadow: 0 24px 70px rgba(12, 18, 38, 0.72);
 }
 
 .light .glass {
   background: rgba(255, 255, 255, 0.75);
   border-color: rgba(140, 160, 200, 0.4);
   box-shadow: 0 20px 60px rgba(75, 96, 140, 0.2);
+}
+
+.light .glass:hover {
+  box-shadow: 0 24px 70px rgba(75, 96, 140, 0.25);
 }
 
 .gradient-bg {
@@ -109,6 +123,233 @@ body.light {
   perspective: 900px;
 }
 
+.nav-link {
+  position: relative;
+  padding-bottom: 0.35rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: #4f7cff;
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.metric-tile {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.85rem;
+}
+
+.metric-tile strong {
+  display: block;
+  color: #ffffff;
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  line-height: 1;
+}
+
+.metric-tile span {
+  display: block;
+  margin-top: 0.35rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.75rem;
+}
+
+.light .metric-tile {
+  border-color: rgba(16, 24, 48, 0.12);
+  background: rgba(20, 30, 60, 0.05);
+}
+
+.light .metric-tile strong {
+  color: #0e1635;
+}
+
+.light .metric-tile span {
+  color: rgba(14, 22, 53, 0.62);
+}
+
+.skill-meter {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.8rem;
+}
+
+.skill-meter > span {
+  display: block;
+  height: 0.45rem;
+  margin-top: 0.65rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.skill-meter > span > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4f7cff, #7a5cff);
+  box-shadow: 0 0 24px rgba(79, 124, 255, 0.35);
+}
+
+.light .skill-meter {
+  border-color: rgba(16, 24, 48, 0.12);
+  background: rgba(20, 30, 60, 0.05);
+}
+
+.light .skill-meter > span {
+  background: rgba(20, 30, 60, 0.12);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(79, 124, 255, 0.5), transparent);
+}
+
+.timeline-card {
+  position: relative;
+  margin-left: 2.25rem;
+}
+
+.timeline-card::before {
+  content: "";
+  position: absolute;
+  left: -2.78rem;
+  top: 1.8rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 999px;
+  background: #4f7cff;
+  box-shadow: 0 0 0 0.35rem rgba(79, 124, 255, 0.16), 0 0 26px rgba(79, 124, 255, 0.55);
+}
+
+.timeline-index {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  color: rgba(255, 255, 255, 0.08);
+  font-family: "Space Mono", monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.light .timeline-index {
+  color: rgba(14, 22, 53, 0.08);
+}
+
+.project-carousel {
+  min-width: 0;
+}
+
+.project-track {
+  display: grid;
+  grid-auto-columns: minmax(17rem, 31%);
+  grid-auto-flow: column;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0.25rem 0.15rem 1.2rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(79, 124, 255, 0.7) transparent;
+}
+
+.project-track::-webkit-scrollbar {
+  height: 0.55rem;
+}
+
+.project-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-track::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(79, 124, 255, 0.65);
+}
+
+.project-card {
+  min-height: 100%;
+  scroll-snap-align: start;
+}
+
+.carousel-button {
+  min-width: 4.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.76);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.78rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.carousel-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(79, 124, 255, 0.75);
+  background: rgba(79, 124, 255, 0.14);
+  color: #ffffff;
+}
+
+.light .carousel-button {
+  border-color: rgba(16, 24, 48, 0.16);
+  color: rgba(14, 22, 53, 0.76);
+}
+
+.light .carousel-button:hover {
+  color: #0e1635;
+}
+
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.light input.text-white,
+.light textarea.text-white {
+  color: #0e1635;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #4f7cff;
+  outline-offset: 3px;
+}
+
 .shine {
   position: relative;
   overflow: hidden;
@@ -167,6 +408,18 @@ object {
   max-width: 100%;
 }
 
+@media (min-width: 768px) {
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767px) {
   .section-shell {
     padding-top: 3.75rem;
@@ -177,5 +430,36 @@ object {
     text-shadow:
       0 1px 0 rgba(255, 255, 255, 0.08),
       0 8px 18px rgba(6, 10, 24, 0.28);
+  }
+
+  .project-track {
+    grid-auto-columns: minmax(82vw, 1fr);
+  }
+
+  .timeline::before {
+    left: 0.55rem;
+  }
+
+  .timeline-card {
+    margin-left: 1.65rem;
+  }
+
+  .timeline-card::before {
+    left: -2.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
   }
 }
